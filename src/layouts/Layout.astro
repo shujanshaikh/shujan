@@ -58,7 +58,7 @@ const webPageSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -106,44 +106,12 @@ const webPageSchema = {
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-
-    <script is:inline>
-      (function () {
-        const applyTheme = (theme) => {
-          const html = document.documentElement;
-          html.setAttribute('data-theme', theme);
-          html.classList.toggle('dark', theme === 'dark');
-        };
-
-        const stored = localStorage.getItem('theme');
-        if (stored === 'light' || stored === 'dark') {
-          applyTheme(stored);
-        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-          applyTheme('light');
-        } else {
-          applyTheme('dark');
-        }
-      })();
-    </script>
   </head>
   <body class="min-h-dvh">
     <slot />
 
     <script is:inline>
       (function () {
-        // Theme toggle stays active even when motion is reduced.
-        const toggle = document.getElementById('theme-toggle');
-        if (toggle) {
-          toggle.addEventListener('click', () => {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            html.classList.toggle('dark', next === 'dark');
-            localStorage.setItem('theme', next);
-          });
-        }
-
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (prefersReducedMotion) return;
 

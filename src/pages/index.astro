@@ -1,18 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import GitHubContributions from '../components/GitHubContributions.astro';
+import SpotlightHero from '../components/SpotlightHero.astro';
 
 const pageTitle = 'Shujan Shaikh';
 const pageDescription = 'just a curious mind learning and building software for the fun of it.';
 
-const links = [
-	{ label: 'github', href: 'https://github.com/shujanshaikh' },
-	{ label: 'x', href: 'https://x.com/shujanshaikh' },
-	{ label: 'email', href: 'mailto:shaikhshujan@gmail.com' },
-];
-
-const externalAttrs = (href: string) =>
-	href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
@@ -22,60 +15,14 @@ const externalAttrs = (href: string) =>
 		<meta itemprop="image" content="https://shujan.xyz/profile.png" />
 		<meta itemprop="jobTitle" content="Software Developer" />
 
-		<main class="relative z-10 mx-auto flex w-full max-w-lg flex-col px-6 py-10 md:px-8 md:py-14">
-			<!-- Header -->
-			<header class="reveal flex items-center justify-between pb-6">
+		<main class="relative z-10 mx-auto flex w-full max-w-2xl flex-col px-4 py-7 sm:px-6 md:py-10">
+			<header class="reveal flex w-full items-center pb-5">
 				<span class="text-[11px] tracking-[0.15em] uppercase" style="color: var(--fg-muted);">Shujan Shaikh</span>
-				<button
-					id="theme-toggle"
-					class="text-[11px] tracking-[0.08em] uppercase transition-colors duration-200"
-					style="color: var(--fg-dim);"
-					onmouseenter="this.style.color='var(--primary)'"
-					onmouseleave="this.style.color='var(--fg-dim)'"
-					aria-label="toggle theme"
-				>
-					[ theme ]
-				</button>
 			</header>
 
-			<section class="reveal flex items-center gap-4 py-6" aria-label="profile">
-				<div>
-					<h1 class="text-[17px] font-semibold tracking-tight" itemprop="name">Shujan Shaikh</h1>
-					<p class="mt-1 text-[12px]" style="color: var(--fg-muted);" itemprop="description">
-						just a curious mind learning and building software for the fun of it.
-					</p>
-				</div>
-				<div class="h-14 w-14 shrink-0 overflow-hidden" style="border: 1.5px solid var(--border);">
-					<img
-						src="/profile.png"
-						alt="Shujan Shaikh - software developer"
-						class="h-full w-full object-cover"
-						loading="eager"
-						decoding="async"
-						itemprop="image"
-					/>
-				</div>
-			</section>
+			<SpotlightHero />
 
-			<nav aria-label="social links" class="reveal stagger-1 flex gap-3 pb-8">
-				{links.map((link) => (
-					<a
-						href={link.href}
-						class="text-[11px] tracking-[0.06em] uppercase transition-colors duration-200"
-						style="color: var(--fg-dim);"
-						onmouseenter="this.style.color='var(--primary)'"
-						onmouseleave="this.style.color='var(--fg-dim)'"
-						{...externalAttrs(link.href)}
-						itemprop="sameAs"
-					>
-						{link.label}
-					</a>
-				))}
-			</nav>
-
-			<!-- Divider -->
-			<div class="h-px w-full" style="background-color: var(--border);" />
-
+			<div class="flex w-full flex-col">
 			<!-- About / Bio -->
 			<section class="py-8" aria-label="about Shujan Shaikh">
 				<h2 class="reveal mb-4 text-[13px] font-semibold">about</h2>
@@ -153,7 +100,8 @@ const externalAttrs = (href: string) =>
 
 			<div class="h-px w-full" style="background-color: var(--border);" />
 
-			<GitHubContributions />
+				<GitHubContributions />
+			</div>
 
 		</main>
 	</div>
